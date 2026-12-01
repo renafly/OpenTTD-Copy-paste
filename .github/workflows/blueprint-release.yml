@@ -91,7 +91,7 @@ jobs:
       ref: ${{ steps.port.outputs.ref }}
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         ref: main
         fetch-depth: 0
@@ -152,7 +152,7 @@ jobs:
     runs-on: windows-latest
     steps:
     - name: Checkout ported source
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         ref: ${{ needs.port.outputs.ref }}
 
@@ -180,7 +180,7 @@ jobs:
 
     - name: Setup vcpkg
       id: vcpkg
-      uses: OpenTTD/actions/setup-vcpkg@v6
+      uses: OpenTTD/actions/setup-vcpkg@v8
 
     - name: Install dependencies
       shell: bash
@@ -230,7 +230,7 @@ jobs:
         ls -l ../dist
 
     - name: Store package
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: openttd-blueprint-windows-x64
         path: dist
@@ -243,7 +243,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Download package
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
         name: openttd-blueprint-windows-x64
         path: dist
